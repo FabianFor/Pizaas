@@ -36,10 +36,31 @@ export default function ContactForm() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
+    
+    // Crear el mensaje para WhatsApp
+    const mensaje = `Hola! Me gustaría contactarlos.
+
+*Nombre:* ${values.name}
+*Correo:* ${values.email}
+*Mensaje:* ${values.message}`;
+
+    // Codificar el mensaje para URL
+    const mensajeCodificado = encodeURIComponent(mensaje);
+    
+    // Número de WhatsApp (usando el mismo número que tienes en la página)
+    const numeroWhatsApp = "519"; // Código de país +51 para Perú
+    
+    // Crear URL de WhatsApp
+    const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${mensajeCodificado}`;
+    
+    // Abrir WhatsApp
+    window.open(urlWhatsApp, '_blank');
+    
     toast({
-      title: "¡Mensaje Enviado!",
-      description: "Gracias por contactarnos. Te responderemos pronto.",
+      title: "¡Redirigiendo a WhatsApp!",
+      description: "Se abrirá WhatsApp con tu mensaje listo para enviar.",
     });
+    
     form.reset();
   }
 
@@ -86,7 +107,7 @@ export default function ContactForm() {
           )}
         />
         <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-          Enviar Mensaje
+          Enviar por WhatsApp
           <Send className="ml-2 h-4 w-4" />
         </Button>
       </form>

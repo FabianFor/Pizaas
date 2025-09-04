@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "next/image"; //npm run dev
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Phone, Mail, Facebook, Pizza, ThumbsUp, CookingPot } from "lucide-react";
@@ -6,41 +6,47 @@ import ContactForm from "@/components/contact-form";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const pizzas = [
+    {
+    name: "Pizzachelo",
+    description: "Salsa de tomate, queso mozzarella, salchichon y jamón inglés.",
+    image: "/pizzas/cuatro-quesos.png",
+    aiHint: "cheese pizza",
+  },
   {
     name: "Americana",
-    description: "La clásica combinación de queso mozzarella, salsa de tomate y jamón de primera.",
-    image: "https://picsum.photos/600/400?random=1",
+    description: "Salsa de tomate, queso mozzarella y jamón inglés.",
+    image: "/pizzas/americana.png",
     aiHint: "american pizza",
   },
   {
     name: "Hawaiana",
-    description: "Una mezcla tropical de jamón y piña jugosa sobre una base de queso derretido.",
-    image: "https://picsum.photos/600/400?random=2",
+    description: "Salsa de tomate, queso mozzarella, jamón inglés y piña.",
+    image: "/pizzas/hawaiana.png",
     aiHint: "hawaiian pizza",
   },
   {
     name: "Pepperoni",
-    description: "Para los amantes del picante, cubierta de pepperoni de alta calidad y mucho queso.",
-    image: "https://picsum.photos/600/400?random=3",
+    description: "Salsa de tomate, queso mozzarella y pepperoni.",
+    image: "/pizzas/pepperoni.png",
     aiHint: "pepperoni pizza",
   },
   {
-    name: "Cuatro Quesos",
-    description: "Una sinfonía de sabores con queso mozzarella, provolone, parmesano y azul.",
-    image: "https://picsum.photos/600/400?random=4",
-    aiHint: "cheese pizza",
+    name: "Extremo",
+    description: "Salsa de tomate, queso mozzarella, salchichón, tocino, jamón inglés, pepperoni y cabanossi.",
+    image: "/pizzas/vegetariana.png",
+    aiHint: "extreme pizza",
   },
-  {
-    name: "Vegetariana",
-    description: "Fresca y saludable, con pimientos, cebolla, champiñones, aceitunas y maíz.",
-    image: "https://picsum.photos/600/400?random=5",
-    aiHint: "vegetarian pizza",
+    {
+    name: "Fusion sabrosa americana y hawaiana",
+    description: "media pizza americana y media pizza hawaiana.",
+    image: "/pizzas/americana.png",
+    aiHint: "american pizza",
   },
-  {
-    name: "Carbonara",
-    description: "Inspirada en la pasta, con base de nata, bacon, cebolla y un toque de pimienta negra.",
-    image: "https://picsum.photos/600/400?random=6",
-    aiHint: "carbonara pizza",
+    {
+    name: "Fusion sabrosa americana y pepperoni",
+    description: "media pizza americana y media pizza pepperoni.",
+    image: "/pizzas/americana.png",
+    aiHint: "american pizza",
   },
 ];
 
@@ -50,8 +56,8 @@ export default function Home() {
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center">
           <a href="#" className="flex items-center gap-2 font-bold font-headline text-xl">
-            <Image src="/logo.png" alt="Fabichelo Logo" width={48} height={48} className="rounded-full" />
-            <span>Pizzas Congeladas Fabichelo</span>
+            <Image src="/logo.svg" alt="Fabichelo Logo" width={48} height={48} className="rounded-full" />
+            <span>Fabichelo pizza artesanal congelado</span>
           </a>
           <nav className="ml-auto hidden md:flex gap-4 text-sm font-medium items-center">
             <a href="#pizzas" className="transition-colors hover:text-primary">Nuestras Pizzas</a>
@@ -65,33 +71,33 @@ export default function Home() {
       </header>
 
       <main className="flex-grow">
-        <section className="relative w-full h-[60vh] min-h-[400px] flex items-center justify-center text-center text-white">
-           <Image
-            src="https://picsum.photos/1920/1080"
-            alt="Pizza deliciosa"
-            fill
-            className="object-cover -z-10"
-            data-ai-hint="delicious pizza"
-          />
-          <div className="absolute inset-0 bg-black/70 -z-10" />
-          <div className="container px-4 md:px-6">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4" style={{textShadow: '2px 2px 8px rgba(0,0,0,0.7)'}}>
-              Sabor Artesanal, Listo en Minutos
-            </h1>
-            <p className="max-w-[700px] mx-auto text-lg md:text-xl text-gray-200 mb-8" style={{textShadow: '1px 1px 4px rgba(0,0,0,0.7)'}}>
-              Descubre nuestras pizzas congeladas Fabichelo, preparadas con los ingredientes más frescos para que disfrutes en casa.
-            </p>
-            <Button size="lg" asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
-              <a href="#pizzas">Ver Menú</a>
-            </Button>
-          </div>
-        </section>
+<section className="relative w-full h-[60vh] min-h-[400px] flex items-center justify-center text-center text-white">
+    <Image
+        src="/hero-pizza.png"
+        alt="Pizza deliciosa"
+        fill
+        className="object-cover"
+        data-ai-hint="delicious pizza"
+    />
+    <div className="absolute inset-0 bg-black/70" />
+    <div className="container px-4 md:px-6 relative z-10">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4" style={{textShadow: '2px 2px 8px rgba(0,0,0,0.7)'}}>
+            Pizza artesanal congelado
+        </h1>
+        <p className="max-w-[700px] mx-auto text-lg md:text-xl text-gray-200 mb-8" style={{textShadow: '1px 1px 4px rgba(0,0,0,0.7)'}}>
+            Aproveche los momento en familia con nuestras pizzas artesanales FABICHELO con los mas frescos ingredientes.
+        </p>
+        <Button size="lg" asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <a href="#pizzas">Ver Menú</a>
+        </Button>
+    </div>
+</section>
 
         <section id="pizzas" className="py-12 md:py-24">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl font-bold">Nuestras Pizzas</h2>
-              <p className="text-muted-foreground mt-2">Disponibles en tamaño Personal (18cm) y Familiar (30cm)</p>
+              <p className="text-muted-foreground mt-2">Disponibles en tamaño Personal (18cm) con 10 gramos de queso y Familiar (30cm) con 10 gramos de queso</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {pizzas.map((pizza) => (
@@ -109,12 +115,12 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="quienes-somos" className="bg-card py-12 md:py-24">
+        <section id="quienes-somos" className="bg-card py-12 md:py-24" >
           <div className="container px-4 md:px-6">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
                 <span className="text-primary font-semibold">Nuestra Historia</span>
-                <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4">Pasión por la Pizza desde 1998</h2>
+                <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4">Pasión por la Pizza desde 2009</h2>
                 <p className="text-muted-foreground mb-6">
                   Fabichelo nació de un sueño familiar: llevar el auténtico sabor de la pizza italiana a los hogares de nuestra comunidad. Desde nuestros humildes comienzos en una pequeña cocina, hemos crecido gracias a nuestra dedicación a la calidad, usando solo ingredientes frescos y una receta que ha pasado de generación en generación.
                 </p>
@@ -124,7 +130,7 @@ export default function Home() {
               </div>
               <div className="rounded-lg overflow-hidden shadow-xl">
                 <Image 
-                  src="https://picsum.photos/800/600" 
+                  src="/familia-pizza.png"
                   alt="Familia preparando pizza" 
                   width={800} 
                   height={600}
@@ -136,27 +142,27 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="eventos" className="py-12 md:py-24">
-          <div className="container px-4 md:px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-                <div className="rounded-lg overflow-hidden shadow-xl">
-                    <Image
-                        src="https://picsum.photos/800/600?random=10"
-                        alt="Celebración de cumpleaños con pizza"
-                        width={800}
-                        height={600}
-                        className="w-full h-full object-cover"
-                        data-ai-hint="birthday pizza party"
-                    />
-                </div>
+<section id="eventos" className="py-12 md:py-24 scroll-mt-20">
+  <div className="container px-4 md:px-6">
+    <div className="grid md:grid-cols-2 gap-12 items-center">
+      <div className="rounded-lg overflow-hidden shadow-xl">
+        <Image
+          src="/evento-cumpleanos.png"
+          alt="Celebración de cumpleaños con pizza"
+          width={800}
+          height={600}
+          className="w-full h-full object-cover"
+          data-ai-hint="birthday pizza party"
+        />
+      </div>
                 <div>
-                    <span className="text-primary font-semibold">Eventos Especiales</span>
-                    <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4">¡Celebra con Sabor a Fabichelo!</h2>
+                    <span className="text-primary font-semibold">Oferta especial</span>
+                    <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4">Oferta en compras en días especiales</h2>
                     <p className="text-muted-foreground mb-6">
-                        ¿Planeando un cumpleaños, una reunión familiar o un evento corporativo? Nuestras pizzas son la opción perfecta para deleitar a tus invitados sin complicaciones. Ofrecemos paquetes especiales y descuentos por volumen para que tu celebración sea un éxito.
+                        Si pides para fiesta de un cumpleaños mas de 10 unidades una pizza sale gratis.
                     </p>
                     <p className="text-muted-foreground mb-8">
-                        Contáctanos para personalizar tu pedido y nos encargaremos de que tengas las mejores pizzas, listas para hornear y disfrutar.
+                        Contáctanos para personalizar tu pedido con ingredientes a tu  gusto y nos encargaremos de que tengas las mejores pizzas, listas para hornear y disfrutar.
                     </p>
                     <Button asChild>
                         <a href="#contacto">Cotizar Evento</a>
@@ -166,30 +172,30 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="preparacion" className="bg-card py-12 md:py-24">
+        <section id="preparacion" className="bg-card py-12 md:py-24 scroll-mt-20">
           <div className="container px-4 md:px-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-10">Consejos para una Pizza Perfecta</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-10">Consejos para una hornear tu pizza</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 text-center">
-              <div className="flex flex-col items-center">
-                <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
-                  <CookingPot className="h-10 w-10 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold mt-4">1. Precalienta el Horno</h3>
-                <p className="text-muted-foreground mt-2">Para una base crujiente, precalienta tu horno a 220°C (425°F). Coloca la rejilla en el centro.</p>
-              </div>
               <div className="flex flex-col items-center">
                 <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
                   <Pizza className="h-10 w-10 text-primary" />
                 </div>
-                <h3 className="text-xl font-bold mt-4">2. Hornea Directamente</h3>
-                <p className="text-muted-foreground mt-2">Retira todos los envoltorios y coloca la pizza congelada directamente sobre la rejilla del horno. ¡No uses bandeja!</p>
+                <h3 className="text-xl font-bold mt-4">1. Descongelar la pizza</h3>
+                <p className="text-muted-foreground mt-2">Retire del envoltorio </p>
+              </div>
+              <div className="flex flex-col items-center">
+                <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
+                  <CookingPot className="h-10 w-10 text-primary" />
+                </div>
+                <h3 className="text-xl font-bold mt-4">2. Calentar el horno</h3>
+                <p className="text-muted-foreground mt-2">Ponlo a 220 ºC</p>
               </div>
               <div className="flex flex-col items-center">
                 <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
                   <ThumbsUp className="h-10 w-10 text-primary" />
                 </div>
-                <h3 className="text-xl font-bold mt-4">3. Disfruta al Momento</h3>
-                <p className="text-muted-foreground mt-2">Hornea de 10 a 15 minutos o hasta que el queso esté dorado y burbujeante. Deja enfriar un minuto y ¡a disfrutar!</p>
+                <h3 className="text-xl font-bold mt-4">3. Poner la pizza</h3>
+                <p className="text-muted-foreground mt-2">Poner directamente a la rejilla del horno durante 12 a 18 minutos</p>
               </div>
             </div>
           </div>
